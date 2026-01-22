@@ -12,7 +12,7 @@ function Course() {
     <div className='mt-10'>
         <AllBooks></AllBooks>
     </div>
-      <Footer></Footer>
+    <br />      <Footer></Footer>
    
     </>
   )
