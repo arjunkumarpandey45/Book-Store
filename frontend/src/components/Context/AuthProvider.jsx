@@ -1,20 +1,18 @@
-import React from 'react'
+import { useState } from "react";
+import AuthContext from "./AuthContext";
 
-import { useState } from 'react'
-import { AuthContext } from './AuthContext.jsx'
+const AuthProvider = ({ children }) => {
+  const initialUser = localStorage.getItem("NewUser");
 
-export  let AuthProvider=( {children}) =>{
-  const initialUser=localStorage.getItem('NewUser')
-  const [Authuser,setAuthuser]=useState(
-    initialUser?JSON.parse(initialUser):null
-    
-  )
+  const [authUser, setAuthUser] = useState(
+    initialUser ? JSON.parse(initialUser) : null
+  );
+
   return (
-    <AuthContext.Provider value={[Authuser,setAuthuser]}>
-{children}
+    <AuthContext.Provider value={[authUser, setAuthUser]}>
+      {children}
     </AuthContext.Provider>
-  )
-}
+  );
+};
 
-
-
+export default AuthProvider;
