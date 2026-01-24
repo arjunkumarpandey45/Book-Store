@@ -12,7 +12,7 @@ function AllBooks() {
   useEffect(()=>{
     const getBook=async()=>{
 try {
-  const res=await axios.get("http://localhost:3000/books")
+  const res=await axios.get("http://localhost:5000/books")
   console.log(`res`, res);
   setbook(res.data)
 } catch (error) {
@@ -23,7 +23,7 @@ try {
   },[])
   const paidBooks = book.filter((paid) => paid.cost !== "Free");
   const FreeBook = book.filter((paid) => paid.cost == "Free");
-  
+  console.log("ALL BOOKS:", FreeBook);
   const settings = {
     dots: true,
     infinite: true,

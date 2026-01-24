@@ -21,7 +21,7 @@ function Signup() {
     };
     try {
       const res = await axios.post(
-        "http://localhost:3000/user/signup",
+        "http://localhost:5000/user/signup",
         userInfo,
         {
           headers: { "Content-Type": "application/json" },

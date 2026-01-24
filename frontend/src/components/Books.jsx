@@ -13,7 +13,7 @@ function Books() {
 useEffect(()=>{
   const showBook=async()=>{
 try {
-  const res=await axios.get("http://localhost:3000/books")
+  const res=await axios.get("http://localhost:5000/books")
   setbook(res.data)
 } catch (error) {
   console.log(error);
