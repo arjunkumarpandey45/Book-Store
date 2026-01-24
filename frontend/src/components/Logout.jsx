@@ -1,5 +1,5 @@
 import React from 'react'
-import { useAuth } from './Context/useAuth'
+import useAuth  from './Context/useAuth'
 import toast from 'react-hot-toast'
 import { Navigate, useNavigate } from 'react-router-dom'
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Login from "./Login";
-import { useAuth } from "./Context/useAuth";
+import  useAuth  from "./Context/useAuth";
 import Logout from "./Logout";
 import { Link } from "react-router-dom";
 import Search from "./Search";

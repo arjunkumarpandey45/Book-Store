@@ -6,7 +6,7 @@ import Home from "./home/Home";
 import Course from "./Course/Course";
 import Signup from "./components/Signup";
 import Login from "./components/Login";
-import { useAuth } from './components/Context/useAuth';
+import  useAuth  from './components/Context/useAuth';
 import AboutBookStore from './components/About';
 import Contact from './components/Contact';
 
