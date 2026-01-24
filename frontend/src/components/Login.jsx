@@ -29,7 +29,7 @@ console.log(watch("example"))
        
        
     localStorage.setItem('NewUser',JSON.stringify(res.data.user))
-window.location.reload()
+ window.location.reload()
 },1000)
 navigate('/',{replace:true})
     document.getElementById("my_modal_5").close()
