@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { useState } from 'react'
-import { AuthContext } from './Authcontext'
+import { AuthContext } from './AuthContext.jsx'
 
 export  let AuthProvider=( {children}) =>{
   const initialUser=localStorage.getItem('NewUser')
