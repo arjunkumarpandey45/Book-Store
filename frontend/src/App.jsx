@@ -21,7 +21,7 @@ function App() {
         <Route path="/course" element={Authuser?<Course />:<Navigate to='/signup'/>}/>
         <Route path="/signup" element={<Signup></Signup>}></Route>
         <Route path="/login" element={<Login></Login>}></Route>
-      <Route path='/contact'element={<Contact></Contact>}></Route>
+      <Route path='/contact' element={<Contact></Contact>}></Route>
       </Routes>
         <Toaster></Toaster>
     </div>
