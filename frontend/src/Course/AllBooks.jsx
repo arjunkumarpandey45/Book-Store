@@ -12,7 +12,7 @@ function AllBooks() {
   const [book,setbook]=useState([])
   useEffect(()=>{
     const getBook=async()=>{
-      const API=import.meta.VITE_API_URL
+      const API=import.meta.env.VITE_API_URL
 try {
   const res=await axios.get(`${API}/books`)
   console.log(`res`, res);
