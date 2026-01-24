@@ -1,5 +1,5 @@
 import React from "react";
-import image from '../../public/img.webp'
+
 function Banner() {
   return (
     <section className="bg-gradient-to-red from-blue-50 to-pink-50 py-20">
@@ -23,7 +23,7 @@ function Banner() {
         {/* Right Image */}
         <div className="w-full md:w-1/2 order-1 md:order-2">
           <img
-            src={image}            alt="Book Lover"
+            src="./img.webp"            alt="Book Lover"
             className="w-full h-auto rounded-3xl shadow-2xl object-cover"
           />
         </div>
