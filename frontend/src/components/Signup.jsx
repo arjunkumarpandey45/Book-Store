@@ -14,6 +14,7 @@ function Signup() {
   } = useForm();
   console.log(watch("example"));
   const onSubmit = async (data) => {
+     const API=import.meta.env.VITE_API_URL
     const userInfo = {
       fullName: data.fullName,
       email: data.email,
@@ -21,7 +22,7 @@ function Signup() {
     };
     try {
       const res = await axios.post(
-        "http://localhost:5000/user/signup",
+        `${API}/user/signup`,
         userInfo,
         {
           headers: { "Content-Type": "application/json" },

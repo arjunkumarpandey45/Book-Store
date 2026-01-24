@@ -15,13 +15,13 @@ function Login() {
 console.log(watch("example"))
   const onSubmit = async(data) =>{
     console.log(data);
-    
+     const API=import.meta.env.VITE_API_URL
     const UserInfo={
       email:data.email,
       password:data.password
     }
  try {
-  const res = await axios.post("http://localhost:5000/user/login",UserInfo)
+  const res = await axios.post(`${API}/user/login`,UserInfo)
   if(res.data){
  toast.success('Successfully Logged In!');
     setTimeout(()=>{

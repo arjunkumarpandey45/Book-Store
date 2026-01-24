@@ -7,12 +7,14 @@ import Slider from "react-slick";
 
 import { useState } from "react";
 import { useEffect } from "react";
+import App from "../App";
 function AllBooks() {
   const [book,setbook]=useState([])
   useEffect(()=>{
     const getBook=async()=>{
+      const API=import.meta.VITE_API_URL
 try {
-  const res=await axios.get("http://localhost:5000/books")
+  const res=await axios.get(`${API}/books`)
   console.log(`res`, res);
   setbook(res.data)
 } catch (error) {

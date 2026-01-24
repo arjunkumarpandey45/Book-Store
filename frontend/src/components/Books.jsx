@@ -12,8 +12,9 @@ function Books() {
   const [book,setbook]=useState([])
 useEffect(()=>{
   const showBook=async()=>{
+       const API=import.meta.env.VITE_API_URL
 try {
-  const res=await axios.get("http://localhost:5000/books")
+  const res=await axios.get(`${API}/books`)
   setbook(res.data)
 } catch (error) {
   console.log(error);
