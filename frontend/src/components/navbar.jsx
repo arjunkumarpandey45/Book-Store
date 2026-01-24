@@ -87,7 +87,7 @@ function Navbar() {
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
             >
               <li><a href="/">Home</a></li>
-              <li><a href="course">Course</a></li>
+              <li><a href="/course">Course</a></li>
               <li><Link to='/about'>About</Link></li>
               <li><a href="/contact">Contact</a></li>
               <li>
