@@ -1,28 +1,30 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
-
 import axios from "axios";
-
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { useEffect } from "react";
+
 function Books() {
-  const [book,setbook]=useState([])
-useEffect(()=>{
-  const showBook=async()=>{
-       const API=import.meta.env.VITE_API_URL
-try {
-  const res=await axios.get(`${API}/books`)
-  setbook(res.data)
-} catch (error) {
-  console.log(error);
-  
-}
-  }
-  showBook()
-},[])
+  const [book, setbook] = useState([]);
+  const [loading, setLoading] = useState(true); // ✅ loading state
+
+  useEffect(() => {
+    const showBook = async () => {
+      const API = import.meta.env.VITE_API_URL;
+      try {
+        setLoading(true); // start loading
+        const res = await axios.get(`${API}/books`);
+        setbook(res.data);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false); // stop loading
+      }
+    };
+    showBook();
+  }, []);
+
   const freeBooks = book.filter((book) => book.cost === "Free");
 
   const settings = {
@@ -50,9 +52,18 @@ try {
     ],
   };
 
+  // ✅ LOADING UI
+  if (loading) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <span className="loading loading-spinner loading-lg"></span>
+      </div>
+    );
+  }
+
   return (
     <>
-      <div className="text-center py-10" order-3>
+      <div className="text-center py-10">
         <h1 className="text-3xl font-bold text-blue-700">📚 Free Books</h1>
         <p className="text-gray-600 mt-2">
           Explore our collection of free books and start learning today.
@@ -81,9 +92,12 @@ try {
           ))}
         </Slider>
       </div>
-        <Link to="/course">  <button className="mt-12 px-5 py-2 mx-auto flex justify-around  bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-        All Courses
-      </button></Link>
+
+      <Link to="/course">
+        <button className="mt-12 px-5 py-2 mx-auto flex bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+          All Courses
+        </button>
+      </Link>
     </>
   );
 }

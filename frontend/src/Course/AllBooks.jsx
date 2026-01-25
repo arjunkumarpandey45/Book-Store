@@ -1,31 +1,33 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import axios from "axios"
+import axios from "axios";
 import Slider from "react-slick";
 
-import { useState } from "react";
-import { useEffect } from "react";
-import App from "../App";
 function AllBooks() {
-  const [book,setbook]=useState([])
-  useEffect(()=>{
-    const getBook=async()=>{
-      const API=import.meta.env.VITE_API_URL
-try {
-  const res=await axios.get(`${API}/books`)
-  console.log(`res`, res);
-  setbook(res.data)
-} catch (error) {
-  console.log(`error`, error);
-}
-    }
-    getBook()
-  },[])
-  const paidBooks = book.filter((paid) => paid.cost !== "Free");
-  const FreeBook = book.filter((paid) => paid.cost == "Free");
-  console.log("ALL BOOKS:", FreeBook);
+  const [book, setbook] = useState([]);
+  const [loading, setLoading] = useState(true); // ✅ loading state
+
+  useEffect(() => {
+    const getBook = async () => {
+      const API = import.meta.env.VITE_API_URL;
+      try {
+        setLoading(true); // start loading
+        const res = await axios.get(`${API}/books`);
+        setbook(res.data);
+      } catch (error) {
+        console.log("error", error);
+      } finally {
+        setLoading(false); // stop loading (success/error dono me)
+      }
+    };
+    getBook();
+  }, []);
+
+  const paidBooks = book.filter((b) => b.cost !== "Free");
+  const FreeBook = book.filter((b) => b.cost === "Free");
+
   const settings = {
     dots: true,
     infinite: true,
@@ -36,39 +38,41 @@ try {
     autoplaySpeed: 2500,
     pauseOnHover: true,
     responsive: [
-      {
-        breakpoint: 1024,
-        settings: { slidesToShow: 3, slidesToScroll: 2 },
-      },
-      {
-        breakpoint: 768,
-        settings: { slidesToShow: 2, slidesToScroll: 1 },
-      },
-      {
-        breakpoint: 480,
-        settings: { slidesToShow: 1, slidesToScroll: 1 },
-      },
+      { breakpoint: 1024, settings: { slidesToShow: 3, slidesToScroll: 2 } },
+      { breakpoint: 768, settings: { slidesToShow: 2, slidesToScroll: 1 } },
+      { breakpoint: 480, settings: { slidesToShow: 1, slidesToScroll: 1 } },
     ],
   };
 
+  // ✅ LOADING UI
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <span className="loading loading-spinner loading-lg"></span>
+      </div>
+    );
+  }
+
   return (
     <>
+      {/* HERO */}
       <div className="flex items-center justify-center mt-20 px-4">
         <div className="bg-white rounded-2xl shadow-md p-6 sm:p-10 text-center max-w-lg">
           <h1 className="text-3xl sm:text-4xl font-bold text-blue-700 mb-3">
             📚 Welcome to BookVerse
           </h1>
-          <p className=" text-gray-700 text-base sm:text-lg">
+          <p className="text-gray-700 text-base sm:text-lg">
             Explore a world full of knowledge and imagination. Find your next
             favorite book today!
           </p>
         </div>
       </div>
 
-      <div className="text-center py-10"  order-3="true">
+      {/* FREE BOOKS */}
+      <div className="text-center py-10">
         <h1 className="text-3xl font-bold text-green-700">📚 Free Books</h1>
-        <p className="text-gray-600 mt-2 dark:text-white">
-          Explore our collection of All Free books and start learning today.
+        <p className="text-gray-600 mt-2">
+          Explore our collection of free books and start learning today.
         </p>
       </div>
 
@@ -76,7 +80,7 @@ try {
         <Slider {...settings}>
           {FreeBook.map((book, index) => (
             <div key={index} className="px-3">
-              <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+              <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all">
                 <img
                   src={book.img}
                   alt={book.title}
@@ -95,10 +99,11 @@ try {
         </Slider>
       </div>
 
-      <div className="text-center py-10"  order-3="true">
-        <h1 className="text-3xl font-bold text-red-700">📚 PAID Books</h1>
+      {/* PAID BOOKS */}
+      <div className="text-center py-10">
+        <h1 className="text-3xl font-bold text-red-700">📚 Paid Books</h1>
         <p className="text-gray-600 mt-2">
-          Explore our collection of All Paid books and start learning today.
+          Explore our collection of paid books and start learning today.
         </p>
       </div>
 
@@ -106,7 +111,7 @@ try {
         <Slider {...settings}>
           {paidBooks.map((book, index) => (
             <div key={index} className="px-3">
-              <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300">
+              <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all">
                 <img
                   src={book.img}
                   alt={book.title}
@@ -124,9 +129,10 @@ try {
           ))}
         </Slider>
       </div>
+
+      {/* BACK */}
       <Link to="/">
-        {" "}
-        <button className="mt-12 px-5 py-2 mx-auto flex justify-around  bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+        <button className="mt-12 px-5 py-2 mx-auto flex bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
           Back To Home
         </button>
       </Link>
