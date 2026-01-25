@@ -4,4 +4,20 @@
 
 body{
   font-family: 'Poppins','Figtree';
+}/* ===== react-slick responsive FIX ===== */
+.slick-slide > div {
+  display: flex;
+  justify-content: center;
+}
+
+.slick-list {
+  overflow: hidden;
+}
+/* hide scrollbar but keep scroll */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
